@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregunta Especial ❤️</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 20px; /* Un poco menos de padding para móviles */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%; /* Ocupa el 90% del ancho en pantallas chicas */
+            max-width: 350px; /* Pero no más de 350px en pantallas grandes */
+            z-index: 10;
+            box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+        }
+        h1 { 
+            color: #ff4d6d; 
+            font-size: 1.4rem; /* Ajuste leve de tamaño */
+        }
+        #timer {
+            font-size: 1rem; /* Un poco más pequeño para que no se amontone */
+            color: #c9184a;
+            margin: 15px 0;
+            font-weight: bold;
+            background: #fff0f3;
+            padding: 10px;
+            border-radius: 10px;
+            word-wrap: break-word; /* Por si el texto es largo en móviles muy chicos */
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap; 
+        }
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap; /* Evita que el texto del botón se parta en dos */
+        }
+        #btnSi {
+            background-color: #25d366;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1rem;
+            z-index: 999;
+        }
+        #btnNo {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1rem;
+        }
+        #finalMessage {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ff4d6d;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .heart-animation { font-size: 60px; animation: pulse 1s infinite; } /* Tamaño inicial más apto para móvil */
+        
+        /* Media query para tablets/PC */
+        @media (min-width: 600px) {
+            .heart-animation { font-size: 100px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <h1>¿Quieres pasar el 14 de febrero conmigo? ❤️</h1>
+    <p>Todavia te quedannn:</p>
+    <div id="timer">Calculando...</div>
+
+    <div class="btn-container">
+        <button id="btnSi" onclick="mostrarFinal()">¡SÍ! 😍</button>
+        <button id="btnNo" onclick="hacerCrecerSi()">NO 😜</button>
+    </div>
+</div>
+
+<div id="finalMessage">
+    <div class="heart-animation">SIIII ❤️</div>
+    <h1>¡SABÍA QUE IBAS A DECIR QUE SÍ!</h1>
+</div>
+
+<script>
+    const fechaMeta = new Date("February 14, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const ahora = new Date().getTime();
+        const resto = fechaMeta - ahora;
+        const d = Math.floor(resto / (1000 * 60 * 60 * 24));
+        const h = Math.floor((resto % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((resto % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((resto % (1000 * 60)) / 1000);
+        document.getElementById("timer").innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+
+    let clicsNo = 0;
+
+    function hacerCrecerSi() {
+        clicsNo++;
+        const btnSi = document.getElementById("btnSi");
+        
+        let paddingV = 10 + (clicsNo * 8); 
+        let paddingH = 25 + (clicsNo * 12); 
+        let fontSize = 1 + (clicsNo * 0.2); 
+
+        btnSi.style.padding = `${paddingV}px ${paddingH}px`;
+        btnSi.style.fontSize = `${fontSize}rem`;
+
+        if (clicsNo >= 10) {
+            btnSi.style.position = "fixed";
+            btnSi.style.top = "0";
+            btnSi.style.left = "0";
+            btnSi.style.width = "100vw";
+            btnSi.style.height = "100vh";
+            btnSi.style.borderRadius = "0";
+            btnSi.style.display = "flex";
+            btnSi.style.justifyContent = "center";
+            btnSi.style.alignItems = "center";
+            btnSi.style.fontSize = "3rem"; // Un poco más chico para que no desborde en móvil
+            btnSi.innerHTML = "DALE DECI QUE SI";
+        }
+    }
+
+    function mostrarFinal() {
+        document.getElementById("mainCard").style.display = "none";
+        document.getElementById("btnSi").style.display = "none";
+        document.getElementById("finalMessage").style.display = "flex";
+    }
+</script>
+
+</body>
+</html>
